@@ -1,0 +1,33 @@
+{
+  "name": "lingualine-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Always-on Italian + English subtitle overlay for any site.",
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "lint": "eslint \"src/**/*.{ts,tsx}\""
+  },
+  "keywords": [
+    "chrome-extension",
+    "speech-to-text",
+    "translation",
+    "italian",
+    "subtitle"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "esbuild": "^0.20.2",
+    "eslint": "^8.56.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@types/chrome": "^0.0.256"
+  }
+}

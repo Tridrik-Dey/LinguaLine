@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "LinguaLine Overlay",
+  "version": "0.1.0",
+  "description": "Always-on Italian and English subtitles over any audio or video element.",
+  "icons": {
+    "16": "icons/logo-16x16.png",
+    "32": "icons/logo-32x32.png",
+    "48": "icons/logo-48x48.png",
+    "128": "icons/logo-128x128.png",
+    "256": "icons/logo-256x256.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Toggle LinguaLine overlay",
+    "default_icon": {
+      "16": "icons/logo-16x16.png",
+      "32": "icons/logo-32x32.png",
+      "48": "icons/logo-48x48.png",
+      "128": "icons/logo-128x128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "asr_worker.js",
+        "mt_worker.js",
+        "models/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
